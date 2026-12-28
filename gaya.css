@@ -45,6 +45,11 @@ nav a:focus-visible::after { content: ""; position: absolute; left: 0; width: 10
 .layar:not(:has(nav :focus-visible)) .kaki small { display: none; }        /* the arrows only work while a row has the focus */
 @media (max-width: 900px) and (max-aspect-ratio: 1/1) { nav { bottom: 100px; } }
 
+.trailer { background: var(--night); }
+.trailer h2 { margin-bottom: 28px; }
+.trailer video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.trailer p { margin-top: 16px; }
+
 /* the posters */
 .cerita { background: repeating-conic-gradient(from 5deg at 74% 62%, #ee8832 0 10deg, var(--orange) 10deg 20deg); color: var(--ink); overflow: clip; }
 .cerita .isi { display: grid; gap: 40px; padding-bottom: 0; }

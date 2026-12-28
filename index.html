@@ -24,6 +24,7 @@
 	</div>
 	<nav aria-label="Menu">
 		<a href="#unduh" data-isi="Beta buat Windows, plus cara pasangnya.">Unduh beta</a>
+		<a href="#trailer" data-isi="Satu menit: kamar, monster, sampai sandal raksasa.">Trailer</a>
 		<a href="#cerita" data-isi="Siapa Dimas, dan kenapa harinya sama terus.">Ceritanya</a>
 		<a href="#musuh" data-isi="Nunda, notif, scroll, tagihan.">Musuhnya</a>
 		<a href="#main" data-isi="Keyboard atau gamepad, dua-duanya bisa.">Cara main</a>
@@ -33,6 +34,14 @@
 </header>
 
 <main>
+<section class="trailer" id="trailer">
+	<div class="isi">
+		<h2>Satu menit di Jayakarto.</h2>
+		<video src="video/trailer-id.mp4" poster="gambar/trailer.webp" width="1280" height="720" controls playsinline preload="none" aria-label="Trailer JAYAKARTO.EXE"></video>
+		<p><a href="video/trailer-en.mp4" lang="en" data-lain="Tonton yang Bahasa Indonesia">Watch it in English</a></p>
+	</div>
+</section>
+
 <section class="cerita" id="cerita">
 	<div class="isi">
 		<div>
@@ -164,6 +173,19 @@ rows.forEach((row, n) => {
 	});
 });
 rows[0].classList.add('pilih');
+
+// The other language comes into the same player; without this script the link opens the film itself
+const film = document.querySelector('.trailer video'), other = document.querySelector('.trailer a');
+other.addEventListener('click', e => {
+	e.preventDefault();
+	const next = other.getAttribute('href'), says = other.textContent;
+	other.href = film.getAttribute('src');
+	other.textContent = other.dataset.lain;
+	other.dataset.lain = says;
+	other.lang = other.lang === 'en' ? 'id' : 'en';
+	film.src = next;
+	film.play();
+});
 </script>
 </body>
 </html>
